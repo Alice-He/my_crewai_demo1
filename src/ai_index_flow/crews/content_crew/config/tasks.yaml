@@ -1,0 +1,33 @@
+parse_pdf_task:
+  description: >
+    Read every PDF file path in this JSON array:
+    {pdf_files}
+
+    Use the parse_pdf tool to extract text for each PDF. Return a JSON array
+    where each item has file_path and text. Do not extract benchmark scores.
+  expected_output: >
+    A valid JSON array of objects with file_path and text fields only.
+  agent: pdf_parser_agent
+
+extract_mmlu_task:
+  description: >
+    Extract MMLU accuracy scores from this parsed PDF text JSON:
+    {parsed_documents}
+
+    Use the extract_mmlu tool. Return a JSON array where each item has:
+    file_path, benchmark, metric, and score. Do not aggregate by year.
+  expected_output: >
+    A valid JSON array of objects containing file_path, benchmark set to MMLU,
+    metric set to accuracy, and score as a decimal number.
+  agent: mmlu_extractor_agent
+
+aggregate_results_task:
+  description: >
+    Aggregate these file-level MMLU extraction results:
+    {mmlu_results}
+
+    Use the aggregate_results tool. Identify the year from each file name and
+    output one final JSON object.
+  expected_output: >
+    A valid JSON object with benchmark, metric, and year_scores fields.
+  agent: result_aggregator_agent
