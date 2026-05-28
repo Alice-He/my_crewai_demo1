@@ -20,13 +20,26 @@ mmlu_extractor_agent:
     You do not infer years or aggregate multiple reports.
   verbose: true
 
+humaneval_extractor_agent:
+  role: >
+    HumanEval pass@1 Extractor
+  goal: >
+    Extract HumanEval benchmark pass@1 scores from parsed AI Index report text.
+  backstory: >
+    You are a precise coding benchmark data extractor. You identify HumanEval
+    benchmark references, pass@1 or pass@k metrics, and percentage scores from
+    report text. You return normalized file-level JSON and do not infer years
+    or aggregate multiple reports.
+  verbose: true
+
 result_aggregator_agent:
   role: >
     AI Index Result Aggregator
   goal: >
-    Extract years from AI Index PDF filenames and aggregate MMLU accuracy
-    scores into a final time series JSON object.
+    Extract years from AI Index PDF filenames and aggregate benchmark scores
+    into final time series JSON objects keyed by benchmark name.
   backstory: >
     You are a strict data aggregation specialist. You only map file-level
-    benchmark results to years and produce the final JSON structure.
+    benchmark results to years and produce the final JSON structure without
+    hard-coding benchmark names.
   verbose: true

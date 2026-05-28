@@ -4,12 +4,13 @@ import logging
 import sys
 from pathlib import Path
 
-from crewai.flow.flow import Flow, listen, start
+from crewai.flow.flow import Flow, and_, listen, start
 from pydantic import BaseModel, Field
 
 from ai_index_flow.crews.content_crew.content_crew import (
     AggregateResultsTool,
     ContentCrew,
+    ExtractHumanEvalTool,
     ExtractMMLUTool,
     ParsePDFTool,
 )
@@ -30,6 +31,7 @@ class AIIndexState(BaseModel):
     pdf_files: list[str] = Field(default_factory=list)
     parsed_documents: str = "[]"
     mmlu_results: str = "[]"
+    humaneval_results: str = "[]"
     final_result: str = "{}"
 
 
@@ -52,20 +54,48 @@ class AIIndexFlow(Flow[AIIndexState]):
     @listen(parse_pdf)
     def extract_mmlu(self, parsed_documents: str):
         logger.info("Extracting MMLU accuracy values")
-        crew_base = ContentCrew()
-        crew_base.extract_mmlu_task()
-        self.state.mmlu_results = ExtractMMLUTool()._run(parsed_documents)
+        try:
+            crew_base = ContentCrew()
+            crew_base.extract_mmlu_task()
+            self.state.mmlu_results = ExtractMMLUTool()._run(parsed_documents)
+        except Exception:
+            logger.exception("MMLU extraction failed")
+            raise
         return self.state.mmlu_results
 
-    @listen(extract_mmlu)
-    def aggregate_results(self, mmlu_results: str):
-        logger.info("Aggregating MMLU results by year")
-        crew_base = ContentCrew()
-        crew_base.aggregate_results_task()
-        self.state.final_result = AggregateResultsTool()._run(mmlu_results)
-        output_dir = Path("output")
-        output_dir.mkdir(exist_ok=True)
-        (output_dir / "mmlu_year_scores.json").write_text(self.state.final_result, encoding="utf-8")
+    @listen(parse_pdf)
+    def extract_humaneval(self, parsed_documents: str):
+        logger.info("Extracting HumanEval pass@1 values")
+        try:
+            crew_base = ContentCrew()
+            crew_base.extract_humaneval_task()
+            self.state.humaneval_results = ExtractHumanEvalTool()._run(parsed_documents)
+        except Exception:
+            logger.exception("HumanEval extraction failed")
+            raise
+        return self.state.humaneval_results
+
+    @listen(and_(extract_mmlu, extract_humaneval))
+    def aggregate_results(self):
+        logger.info("Aggregating benchmark results by year")
+        try:
+            crew_base = ContentCrew()
+            crew_base.aggregate_results_task()
+
+            benchmark_results = json.dumps(
+                json.loads(self.state.mmlu_results) + json.loads(self.state.humaneval_results),
+                ensure_ascii=False,
+            )
+            self.state.final_result = AggregateResultsTool()._run(benchmark_results)
+            output_dir = Path("output")
+            output_dir.mkdir(exist_ok=True)
+            (output_dir / "benchmark_year_scores.json").write_text(
+                self.state.final_result,
+                encoding="utf-8",
+            )
+        except Exception:
+            logger.exception("Benchmark aggregation failed")
+            raise
         return self.state.final_result
 
 

@@ -21,13 +21,30 @@ extract_mmlu_task:
     metric set to accuracy, and score as a decimal number.
   agent: mmlu_extractor_agent
 
+extract_humaneval_task:
+  description: >
+    Extract HumanEval pass@1 scores from this parsed PDF text JSON:
+    {parsed_documents}
+
+    Use the extract_humaneval tool. Identify HumanEval benchmark references,
+    pass@1 or pass@k metric mentions, percentage scores, and chart year labels
+    when they are available. Return a JSON array where each item has:
+    file_path, benchmark, metric, score, and year when the score is read from
+    a chart. Do not aggregate by year.
+  expected_output: >
+    A valid JSON array of objects containing file_path, benchmark set to
+    HumanEval, metric set to pass@1 when found, score as a decimal number, and
+    optional year when the score comes from a chart.
+  agent: humaneval_extractor_agent
+
 aggregate_results_task:
   description: >
-    Aggregate these file-level MMLU extraction results:
-    {mmlu_results}
+    Aggregate these file-level benchmark extraction results:
+    {benchmark_results}
 
-    Use the aggregate_results tool. Identify the year from each file name and
-    output one final JSON object.
+    Use the aggregate_results tool. Identify the year from each file name,
+    group results by benchmark name, and output one final JSON object.
   expected_output: >
-    A valid JSON object with benchmark, metric, and year_scores fields.
+    A valid JSON object keyed by benchmark name. Each benchmark value contains
+    metric and year_scores fields.
   agent: result_aggregator_agent
