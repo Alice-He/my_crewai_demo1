@@ -1,0 +1,23 @@
+providers:
+  alibaba_cloud:
+    # 地区进入 series_scope，防止未来跨地区价格被错误聚合。
+    region: cn-shanghai
+    # 计费模式进入 series_scope，按需价、预留价和竞价价不可混合。
+    pricing_model: on_demand
+    # 旧 CSV 未提供 GPU 数量，用配置补齐统一数据模型。
+    default_gpu_count: 1
+    # 汇率结构显式表达 1 USD = 7.2 CNY，避免 “to_usd” 语义误读。
+    fx:
+      source_currency: CNY
+      target_currency: USD
+      quote_convention: CNY_per_USD
+      rate: 7.2
+      method: fixed_reference_rate
+      reference: Internal normalization reference rate; not historical spot FX.
+    # 实例规格缺失时标记 unknown，保持可追溯而不伪造信息。
+    default_instance_type: unknown
+    # 来源字段用于正式输出审计，不参与数学计算。
+    source_name: Alibaba Cloud public pricing snapshot
+    # 旧 CSV 可暂时使用该默认值；客户部署时必须填写官方价格页或 API 地址。
+    source_url:
+    pricing_basis: instance_hour

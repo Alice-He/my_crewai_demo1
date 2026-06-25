@@ -1,0 +1,15 @@
+compute_cloud_cost_task:
+  description: >
+    使用成本 CSV、provider 配置和 GPU 算力配置计算理论单位算力租赁成本。
+
+    输入文件：
+    - 成本 CSV: {csv_path}
+    - provider 配置: {provider_config_path}
+    - GPU 算力配置: {gpu_compute_config_path}
+
+    必须调用 compute_cloud_cost_trend 工具。工具会完成所有价格、汇率、FLOPs
+    和年度快照算术均值计算。不要自行计算或改写数值。
+  expected_output: >
+    一个符合 Cloud Cost schema 的 JSON 对象，包含 metric 元数据、series 数组、
+    source_summary、series_scope 和年度 time_series。默认不得包含 debug 或 audit。
+  agent: cloud_cost_calculation_agent

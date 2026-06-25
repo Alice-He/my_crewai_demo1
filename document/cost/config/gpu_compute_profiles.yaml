@@ -1,0 +1,16 @@
+gpu_profiles:
+  A10:
+    # gpu_model 是 CSV 与算力配置之间的稳定连接键。
+    gpu_model: A10
+    # 口径 ID 进入 series_scope，防止不同峰值算力假设被混合。
+    compute_profile_id: a10_fp16_tensor_core_peak_dense_125e12
+    # 理论峰值算力来自配置，未来新增 GPU 不需要改计算公式。
+    peak_flops_per_second: 125e12
+    # 精度/口径必须显式记录，否则跨云比较不可审计。
+    compute_precision: FP16_tensor_core_peak_dense
+    # 来源说明必须可追溯，避免把配置值误读成运行时测量值。
+    performance_source: configured_reference_profile
+    # 理论峰值与实测吞吐分离，未来接入实测数据时不能混合聚合。
+    theoretical_or_measured: theoretical_peak
+    # 该说明提醒使用者不要把理论峰值等同实际训练吞吐。
+    source_note: 125e12 对应未启用结构化稀疏性的 FP16 Tensor Core 理论峰值；不要与稀疏性峰值或实际训练吞吐混合。

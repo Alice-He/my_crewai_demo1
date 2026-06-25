@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.1",
+  "module": "cloud_cost_crew",
+  "metric": {
+    "id": "theoretical_unit_compute_rental_cost",
+    "name_zh": "理论单位算力租赁成本",
+    "definition": "基于云厂商公开实例小时报价、GPU数量及配置化峰值理论算力计算的标准化单位算力租赁成本。",
+    "unit": "USD_per_1e18_FLOPs",
+    "formula": "(price_per_hour_usd / (gpu_count * peak_flops_per_second * 3600)) * 1e18",
+    "limitations": [
+      "该指标基于峰值理论算力，不代表实际训练吞吐。",
+      "该指标未纳入存储、网络、CPU、调度等待、GPU利用率、框架效率等额外成本。",
+      "跨云比较时必须保证计算口径、GPU配置、计费模式和地区范围可追溯。"
+    ]
+  },
+  "series": [
+    {
+      "series_scope": {
+        "provider": "alibaba_cloud",
+        "region": "cn-shanghai",
+        "instance_type": "unknown",
+        "gpu_model": "A10",
+        "gpu_count": 1,
+        "compute_profile_id": "a10_fp16_tensor_core_peak_dense_125e12",
+        "compute_precision": "FP16_tensor_core_peak_dense",
+        "pricing_model": "on_demand"
+      },
+      "source_summary": {
+        "input_file": "document/cost/alibaba_gpu_cost.csv",
+        "source_name": "Alibaba Cloud public pricing snapshot",
+        "source_url": null,
+        "source_record_id": null,
+        "currency": "CNY",
+        "fx": {
+          "source_currency": "CNY",
+          "target_currency": "USD",
+          "quote_convention": "CNY_per_USD",
+          "rate": 7.2,
+          "method": "fixed_reference_rate",
+          "reference": "Internal normalization reference rate; not historical spot FX."
+        },
+        "pricing_basis": "instance_hour"
+      },
+      "field_sources": {
+        "provider": "tool_default",
+        "region": "yaml_default",
+        "instance_type": "yaml_default",
+        "gpu_model": "csv",
+        "gpu_count": "yaml_default",
+        "pricing_model": "yaml_default",
+        "source_url": "yaml_default",
+        "source_record_id": "null",
+        "retrieved_at": "null",
+        "processed_at": "runtime_generated",
+        "observed_at": "csv_date",
+        "currency": "yaml_default",
+        "fx": "yaml_config",
+        "compute_profile_id": "gpu_compute_profiles_yaml",
+        "compute_precision": "gpu_compute_profiles_yaml"
+      },
+      "data_quality": {
+        "status": "prototype_incomplete_metadata",
+        "warnings": [
+          "instance_type is unknown; this series is suitable for Alibaba A10 longitudinal tracking only, not strict cross-cloud comparison."
+        ]
+      },
+      "time_series": {
+        "2023": {
+          "value": 5.9413580246913575,
+          "unit": "USD_per_1e18_FLOPs",
+          "observation_count": 2,
+          "observed_dates": [
+            "2023-01",
+            "2023-06"
+          ],
+          "retrieved_at": [
+            null,
+            null
+          ],
+          "processed_at": [
+            "2026-06-25T15:58:42Z",
+            "2026-06-25T15:58:42Z"
+          ],
+          "aggregation_method": "annual_snapshot_arithmetic_mean",
+          "coverage_status": "partial_snapshot_coverage"
+        },
+        "2024": {
+          "value": 4.753086419753087,
+          "unit": "USD_per_1e18_FLOPs",
+          "observation_count": 2,
+          "observed_dates": [
+            "2024-01",
+            "2024-06"
+          ],
+          "retrieved_at": [
+            null,
+            null
+          ],
+          "processed_at": [
+            "2026-06-25T15:58:42Z",
+            "2026-06-25T15:58:42Z"
+          ],
+          "aggregation_method": "annual_snapshot_arithmetic_mean",
+          "coverage_status": "partial_snapshot_coverage"
+        },
+        "2025": {
+          "value": 4.0740740740740735,
+          "unit": "USD_per_1e18_FLOPs",
+          "observation_count": 1,
+          "observed_dates": [
+            "2025-01"
+          ],
+          "retrieved_at": [
+            null
+          ],
+          "processed_at": [
+            "2026-06-25T15:58:42Z"
+          ],
+          "aggregation_method": "annual_snapshot_arithmetic_mean",
+          "coverage_status": "single_snapshot"
+        }
+      }
+    }
+  ]
+}

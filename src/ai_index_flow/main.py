@@ -14,6 +14,8 @@ from ai_index_flow.crews.content_crew.content_crew import (
     ExtractMMLUTool,
     ParsePDFTool,
 )
+from ai_index_flow.crews.cost_crew.cost_crew import CloudCostCrew
+from ai_index_flow.crews.cost_crew.tools.cloud_cost_tool import CloudCostTool
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -113,6 +115,25 @@ def main():
 def plot():
     flow = AIIndexFlow()
     flow.plot()
+
+
+def run_cost():
+    CloudCostCrew().compute_cloud_cost_task()
+    cost_result = CloudCostTool()._run(
+        csv_path="document/cost/alibaba_gpu_cost.csv",
+        provider_config_path="document/cost/config/providers.yaml",
+        gpu_compute_config_path="document/cost/config/gpu_compute_profiles.yaml",
+        provider_id="alibaba_cloud",
+        include_audit=False,
+    )
+    output_dir = Path("output")
+    output_dir.mkdir(exist_ok=True)
+    (output_dir / "alibaba_cost_trend.json").write_text(
+        cost_result,
+        encoding="utf-8",
+    )
+    print(cost_result)
+    return 0
 
 
 def run_with_trigger():

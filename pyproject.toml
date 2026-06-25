@@ -7,6 +7,7 @@ requires-python = ">=3.10,<3.14"
 dependencies = [
     "crewai[tools]==1.14.2",
     "langchain-openai",
+    "pandas>=2.3.3",
     "pdfplumber",
     "pymupdf",
 ]
@@ -16,6 +17,7 @@ kickoff = "ai_index_flow.main:main"
 run_crew = "ai_index_flow.main:main"
 plot = "ai_index_flow.main:plot"
 run_with_trigger = "ai_index_flow.main:run_with_trigger"
+run_cost = "ai_index_flow.main:run_cost"
 
 [build-system]
 requires = ["hatchling"]
@@ -23,3 +25,8 @@ build-backend = "hatchling.build"
 
 [tool.crewai]
 type = "flow"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
