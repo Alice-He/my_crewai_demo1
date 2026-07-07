@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.1",
+  "module": "cloud_cost_crew",
+  "metric": {
+    "id": "theoretical_unit_compute_rental_cost",
+    "unit": "USD_per_1e18_FLOPs",
+    "formula": "(price_per_hour_usd / (gpu_count * peak_flops_per_second * 3600)) * 1e18"
+  },
+  "series": [
+    {
+      "series_scope": {
+        "provider": "aws",
+        "region": "us-east-1",
+        "instance_type": "g5.xlarge",
+        "gpu_model": "A10G",
+        "gpu_count": 1,
+        "compute_profile_id": "a10g_fp16_tensor_core_peak_dense_125e12",
+        "compute_precision": "FP16_tensor_core_peak_dense",
+        "pricing_model": "on_demand"
+      },
+      "source_summary": {
+        "source_name": "AWS Pricing MCP Server",
+        "source_record_id": "79BRGEEZC6TARVWJ",
+        "currency": "USD",
+        "price_unit": "Hrs",
+        "price_per_hour_usd": 1.006,
+        "pricing_basis": "instance_hour",
+        "observation_type": "current_public_price_snapshot",
+        "gpu_profile_source_url": "https://d1.awsstatic.com/product-marketing/ec2/NVIDIA_AWS_A10G_DataSheet_FINAL_02_17_2022.pdf",
+        "instance_gpu_profile_source_url": "https://aws.amazon.com/ec2/instance-types/g5/"
+      },
+      "field_sources": {
+        "price": "aws_pricing_collector_agent",
+        "source_record_id": "aws_pricing_collector_agent",
+        "gpu_model": "aws_instance_gpu_profiles_yaml",
+        "gpu_count": "aws_instance_gpu_profiles_yaml",
+        "compute_profile_id": "gpu_compute_profiles_yaml",
+        "compute_precision": "gpu_compute_profiles_yaml",
+        "observed_at": "pricing_record_retrieved_at"
+      },
+      "data_quality": {
+        "status": "current_snapshot_only",
+        "warnings": [
+          "This is a current public price snapshot only and must not be interpreted as a historical annual average."
+        ]
+      },
+      "time_series": {
+        "2026": {
+          "value": 2.2355555555555555,
+          "unit": "USD_per_1e18_FLOPs",
+          "observation_type": "current_public_price_snapshot",
+          "coverage_status": "single_snapshot",
+          "observed_at": "2026-07-07T19:54:27Z",
+          "retrieved_at": "2026-07-07T19:54:27Z"
+        }
+      }
+    }
+  ]
+}

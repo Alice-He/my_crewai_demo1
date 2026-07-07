@@ -1,0 +1,14 @@
+aws_instance_gpu_profiles:
+  aws:
+    us-east-1:
+      g5.xlarge:
+        provider: aws
+        region: us-east-1
+        instance_type: g5.xlarge
+        gpu_model: A10G
+        gpu_count: 1
+        compute_profile_id: a10g_fp16_tensor_core_peak_dense_125e12
+        source_name: AWS EC2 G5 instance type documentation and NVIDIA AWS A10G datasheet
+        source_url: https://aws.amazon.com/ec2/instance-types/g5/
+        performance_source_url: https://d1.awsstatic.com/product-marketing/ec2/NVIDIA_AWS_A10G_DataSheet_FINAL_02_17_2022.pdf
+        notes: "Current scope only supports AWS g5.xlarge in us-east-1. Do not map A10G to the Alibaba A10 profile; require the A10G compute_profile_id above."

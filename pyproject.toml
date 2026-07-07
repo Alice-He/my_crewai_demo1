@@ -6,6 +6,7 @@ authors = [{ name = "Your Name", email = "you@example.com" }]
 requires-python = ">=3.10,<3.14"
 dependencies = [
     "crewai[tools]==1.14.2",
+    "crewai-tools[mcp]==1.14.2",
     "langchain-openai",
     "pandas>=2.3.3",
     "pdfplumber",
@@ -18,6 +19,12 @@ run_crew = "ai_index_flow.main:main"
 plot = "ai_index_flow.main:plot"
 run_with_trigger = "ai_index_flow.main:run_with_trigger"
 run_cost = "ai_index_flow.main:run_cost"
+verify_aws_pricing_mcp = "ai_index_flow.integrations.aws_pricing_mcp:main"
+verify_aws_gpu_price = "ai_index_flow.integrations.aws_gpu_price:main"
+run_aws_pricing_agent = "ai_index_flow.integrations.aws_pricing_agent:main"
+run_aws_cost_snapshot = "ai_index_flow.integrations.aws_cost_record_adapter:main"
+verify_aws_historical_price = "ai_index_flow.integrations.aws_historical_price:main"
+run_aws_historical_cost_trend = "ai_index_flow.integrations.aws_historical_cost_trend:main"
 
 [build-system]
 requires = ["hatchling"]

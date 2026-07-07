@@ -1,0 +1,51 @@
+{
+  "provider": "aws",
+  "service_code": "AmazonEC2",
+  "region": "us-east-1",
+  "instance_type": "g5.xlarge",
+  "sampling_rule": "first_price_list_version_on_or_after_calendar_year_start",
+  "snapshots": {
+    "2023": {
+      "validation_status": "validated_unique_match",
+      "target_date": "2023-01-01",
+      "observed_at": "2023-01-27T18:15:05Z",
+      "retrieved_at": "2026-07-07T20:03:38Z",
+      "price_per_hour": 1.006,
+      "currency": "USD",
+      "price_unit": "Hrs",
+      "source_record_id": "79BRGEEZC6TARVWJ",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20230127181505/us-east-1/index.csv",
+      "source_name": "AWS Pricing MCP Server",
+      "price_list_version": "20230127181505",
+      "price_effective_date": "2023-01-01"
+    },
+    "2024": {
+      "validation_status": "validated_unique_match",
+      "target_date": "2024-01-01",
+      "observed_at": "2024-02-05T18:42:27Z",
+      "retrieved_at": "2026-07-07T20:03:38Z",
+      "price_per_hour": 1.006,
+      "currency": "USD",
+      "price_unit": "Hrs",
+      "source_record_id": "79BRGEEZC6TARVWJ",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20240205184227/us-east-1/index.csv",
+      "source_name": "AWS Pricing MCP Server",
+      "price_list_version": "20240205184227",
+      "price_effective_date": "2024-01-01"
+    },
+    "2025": {
+      "validation_status": "validated_unique_match",
+      "target_date": "2025-01-01",
+      "observed_at": "2025-02-03T14:52:09Z",
+      "retrieved_at": "2026-07-07T20:03:38Z",
+      "price_per_hour": 1.006,
+      "currency": "USD",
+      "price_unit": "Hrs",
+      "source_record_id": "79BRGEEZC6TARVWJ",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20250203145209/us-east-1/index.csv",
+      "source_name": "AWS Pricing MCP Server",
+      "price_list_version": "20250203145209",
+      "price_effective_date": "2025-01-01"
+    }
+  }
+}

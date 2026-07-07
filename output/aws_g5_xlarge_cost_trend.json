@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.1",
+  "module": "cloud_cost_crew",
+  "metric": {
+    "id": "theoretical_unit_compute_rental_cost",
+    "name_zh": "理论单位算力租赁成本",
+    "unit": "USD_per_1e18_FLOPs",
+    "formula": "(price_per_hour_usd / (gpu_count * peak_flops_per_second * 3600)) * 1e18"
+  },
+  "series": [
+    {
+      "series_scope": {
+        "provider": "aws",
+        "region": "us-east-1",
+        "instance_type": "g5.xlarge",
+        "gpu_model": "A10G",
+        "gpu_count": 1,
+        "compute_profile_id": "a10g_fp16_tensor_core_peak_dense_125e12",
+        "compute_precision": "FP16_tensor_core_peak_dense",
+        "pricing_model": "on_demand"
+      },
+      "source_summary": {
+        "source_name": "AWS Pricing MCP Server",
+        "currency": "USD",
+        "pricing_basis": "instance_hour",
+        "sampling_rule": "first_price_list_version_on_or_after_calendar_year_start",
+        "annual_source_records": {
+          "2023": {
+            "observed_at": "2023-01-27T18:15:05Z",
+            "source_record_id": "79BRGEEZC6TARVWJ",
+            "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20230127181505/us-east-1/index.csv",
+            "price_per_hour": 1.006,
+            "currency": "USD",
+            "price_unit": "Hrs"
+          },
+          "2024": {
+            "observed_at": "2024-02-05T18:42:27Z",
+            "source_record_id": "79BRGEEZC6TARVWJ",
+            "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20240205184227/us-east-1/index.csv",
+            "price_per_hour": 1.006,
+            "currency": "USD",
+            "price_unit": "Hrs"
+          },
+          "2025": {
+            "observed_at": "2025-02-03T14:52:09Z",
+            "source_record_id": "79BRGEEZC6TARVWJ",
+            "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20250203145209/us-east-1/index.csv",
+            "price_per_hour": 1.006,
+            "currency": "USD",
+            "price_unit": "Hrs"
+          }
+        }
+      },
+      "field_sources": {
+        "price": "aws_historical_price_snapshots_file",
+        "source_record_id": "aws_historical_price_snapshots_file",
+        "source_url": "aws_historical_price_snapshots_file",
+        "gpu_model": "aws_instance_gpu_profiles_yaml",
+        "gpu_count": "aws_instance_gpu_profiles_yaml",
+        "compute_profile_id": "gpu_compute_profiles_yaml",
+        "compute_precision": "gpu_compute_profiles_yaml"
+      },
+      "data_quality": {
+        "status": "historical_price_list_snapshot_series",
+        "warnings": [
+          "Each annual value is derived from the first available AWS official price-list version on or after January 1 of that calendar year."
+        ]
+      },
+      "time_series": {
+        "2023": {
+          "value": 2.2355555555555555,
+          "unit": "USD_per_1e18_FLOPs",
+          "observation_count": 1,
+          "observed_dates": [
+            "2023-01-27T18:15:05Z"
+          ],
+          "retrieved_at": [
+            "2026-07-07T20:03:38Z"
+          ],
+          "aggregation_method": "annual_single_official_price_list_snapshot",
+          "coverage_status": "single_snapshot",
+          "source_record_id": "79BRGEEZC6TARVWJ",
+          "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20230127181505/us-east-1/index.csv",
+          "price_per_hour": 1.006,
+          "price_unit": "Hrs",
+          "currency": "USD"
+        },
+        "2024": {
+          "value": 2.2355555555555555,
+          "unit": "USD_per_1e18_FLOPs",
+          "observation_count": 1,
+          "observed_dates": [
+            "2024-02-05T18:42:27Z"
+          ],
+          "retrieved_at": [
+            "2026-07-07T20:03:38Z"
+          ],
+          "aggregation_method": "annual_single_official_price_list_snapshot",
+          "coverage_status": "single_snapshot",
+          "source_record_id": "79BRGEEZC6TARVWJ",
+          "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20240205184227/us-east-1/index.csv",
+          "price_per_hour": 1.006,
+          "price_unit": "Hrs",
+          "currency": "USD"
+        },
+        "2025": {
+          "value": 2.2355555555555555,
+          "unit": "USD_per_1e18_FLOPs",
+          "observation_count": 1,
+          "observed_dates": [
+            "2025-02-03T14:52:09Z"
+          ],
+          "retrieved_at": [
+            "2026-07-07T20:03:38Z"
+          ],
+          "aggregation_method": "annual_single_official_price_list_snapshot",
+          "coverage_status": "single_snapshot",
+          "source_record_id": "79BRGEEZC6TARVWJ",
+          "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20250203145209/us-east-1/index.csv",
+          "price_per_hour": 1.006,
+          "price_unit": "Hrs",
+          "currency": "USD"
+        }
+      }
+    }
+  ]
+}
